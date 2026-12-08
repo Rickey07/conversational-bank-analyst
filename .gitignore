@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+database/*.sqlite
+database/*.sqlite-*
+server/.vitest/
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
