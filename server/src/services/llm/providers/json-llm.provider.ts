@@ -4,7 +4,7 @@
  */
 
 import type { LlmProviderConfig } from '../../../config/llm.config.js';
-import { SYSTEM_PROMPT } from '../../../lib/llm-prompt.js';
+import { QUERY_PLANNER_PROMPT } from '../../../prompts/query-planner.prompt.js';
 import { parseLlmPlan } from '../../../lib/llm-output.js';
 import { withTimeout } from '../../../lib/timeout.js';
 import type { CompletionFn, LlmProvider } from '../../../types/llm.types.js';
@@ -14,7 +14,7 @@ export const createJsonLlmProvider = (config: LlmProviderConfig, complete: Compl
   name: config.name,
   model: config.model,
   planQuery: async (question) => {
-    const text = await withTimeout(complete({ system: SYSTEM_PROMPT, user: question }), config.timeoutMs);
+    const text = await withTimeout(complete({ system: QUERY_PLANNER_PROMPT.system, user: question }), config.timeoutMs);
     return parseLlmPlan(text);
   },
 });

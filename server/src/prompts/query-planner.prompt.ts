@@ -1,6 +1,7 @@
 /**
- * @file Builds the system prompt that teaches a real LLM the schema catalog and the QuerySpec format.
+ * @file Query-planner prompt (versioned). Teaches a real LLM the schema catalog and the QuerySpec format.
  * The LLM is asked for JSON only; it is never asked for (or allowed to send) SQL.
+ * Any change here MUST bump PROMPT_VERSION and pass the regression suite (npm run eval:prompts).
  */
 
 import { AGGREGATE_FNS, FILTER_OPS, QUERY_LIMITS, VISUALIZATION_TYPES } from '../data/query.constants.js';
@@ -40,8 +41,11 @@ const EXAMPLE = JSON.stringify({
   },
 });
 
+/** Bump on every prompt change (semver: major = output format change, minor = new rules/examples, patch = wording). */
+export const PROMPT_VERSION = '1.0.0';
+
 /** Full system prompt (built once, it only depends on static catalog data). */
-export const SYSTEM_PROMPT = `You convert banking business questions into a JSON query plan. You NEVER write SQL.
+const SYSTEM_PROMPT = `You convert banking business questions into a JSON query plan. You NEVER write SQL.
 
 Tables:
 ${describeCatalog()}
@@ -63,3 +67,9 @@ QuerySpec:
 Amounts are in INR. Only count successful transactions (status = SUCCESS) for volumes unless asked otherwise.
 
 Example: ${EXAMPLE}`;
+
+export const QUERY_PLANNER_PROMPT = {
+  id: 'query-planner',
+  version: PROMPT_VERSION,
+  system: SYSTEM_PROMPT,
+} as const;

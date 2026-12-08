@@ -18,7 +18,8 @@
     "test": "npm run test -w server && npm run test -w client",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "eval:prompts": "npm run eval:prompts -w server"
   },
   "engines": {
     "node": ">=20.19"

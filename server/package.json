@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "eval:prompts": "tsx src/prompts/regression/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
